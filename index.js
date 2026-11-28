@@ -2,12 +2,24 @@
 import express from "express";
 
 const app = express();
-const PORT = process.env.PORT ?? 8080;
 
 app.get("/", (req, res) => {
-    return res.json({ msg: "Hello from the server how are you" });
+  res.send(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>My First Deployed Website</title>
+      </head>
+      <body>
+        <h1>Welcome to my website!</h1>
+        <p>This website is running on an AWS EC2 server.</p>
+      </body>
+    </html>
+  `);
 });
 
+const PORT = 8080;
+
 app.listen(PORT, () => {
-    console.log(`Server is up and running on PORT ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
