@@ -50,7 +50,7 @@ jobs:
               "docker stop node-app-container || true",
               "docker rm node-app-container || true",
               "docker run -d --name node-app-container --restart unless-stopped -p 80:8080 node-app:${{ github.sha }}",
-              "for i in $(seq 1 15); do if curl --fail http://localhost; then exit 0; fi; sleep 2; done; echo 'Health check failed'; exit 1"
+               "for i in $(seq 1 15); do if curl --fail http://localhost; then exit 0; fi; sleep 2; done; echo Health_check_failed; exit 1"
             ]' \
             --query "Command.CommandId" \
             --output text)
