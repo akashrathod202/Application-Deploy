@@ -4,329 +4,513 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AgentX — AI Workforce</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>AgentX | AI Workforce</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --bg:#08090f;
-  --surface:#11131d;
-  --border:#25283a;
-  --muted:#9699ae;
-  --purple:#9b70ff;
-  --blue:#5e9bff;
+  --bg:#080912;
+  --panel:#111426;
+  --border:#252b45;
+  --purple:#a477ff;
+  --blue:#64a3ff;
+  --muted:#9299b5;
   --white:#f5f5ff;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
   background:var(--bg);
   color:var(--white);
   font-family:Inter,sans-serif;
   overflow-x:hidden;
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.container{width:min(1160px,90%);margin:auto}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,91%);margin:auto}
 nav{
   height:76px;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid #ffffff12;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff12;
 }
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--purple)}
-.nav-links{display:flex;gap:32px;color:#aaaabd;font-size:13px}
-.nav-links a:hover{color:white}
+.navlinks{display:flex;gap:30px}
+.navlinks button{
+  background:none;border:0;color:#a7abc0;font-size:13px;
+}
+.navlinks button:hover,.navlinks button.active{color:white}
 .btn{
-  padding:12px 20px;border-radius:9px;border:0;
-  font-weight:700;font-size:13px;
-  background:linear-gradient(120deg,#a276ff,#638cff);
-  color:white;transition:.25s;
+  border:0;border-radius:9px;padding:13px 20px;
+  background:linear-gradient(120deg,#a477ff,#588dff);
+  color:white;font-size:12px;font-weight:800;
+  transition:.25s;
 }
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #916aff44}
-.btn-outline{background:transparent;border:1px solid var(--border)}
-.hero{
-  text-align:center;padding:110px 0 80px;
-  position:relative;overflow:hidden;
-}
-.hero:before{
-  content:"";position:absolute;width:550px;height:400px;
-  background:#7845ff30;filter:blur(130px);
-  left:50%;top:-100px;transform:translateX(-50%);
-  pointer-events:none;
-}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #916aff55}
+.outline{background:transparent;border:1px solid var(--border)}
+.page{display:none}
+.page.active{display:block}
 .eyebrow{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:9px 15px;border:1px solid #8e6cff50;
-  background:#8e6cff12;border-radius:30px;
-  font-size:11px;color:#c3aaff;position:relative;
+  display:inline-flex;gap:9px;align-items:center;
+  border:1px solid #a477ff55;
+  background:#a477ff13;color:#c9b5ff;
+  padding:9px 14px;border-radius:30px;font-size:10px;
 }
-.dot{width:7px;height:7px;background:#a47cff;border-radius:50%;box-shadow:0 0 12px #a47cff}
-h1{
-  font-size:clamp(43px,7vw,78px);
-  line-height:1.06;letter-spacing:-5px;
-  margin:30px auto 22px;max-width:900px;
-  position:relative;
-}
+.dot{height:7px;width:7px;background:#9f78ff;border-radius:50%;box-shadow:0 0 12px #a477ff}
 .gradient{
-  background:linear-gradient(90deg,#a77aff,#6d9bff);
-  -webkit-background-clip:text;color:transparent;
+  background:linear-gradient(90deg,#bd8aff,#65a5ff);
+  color:transparent;background-clip:text;
 }
-.hero p{color:var(--muted);font-size:16px;line-height:1.8;max-width:570px;margin:auto}
-.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:32px}
-.stats{
-  display:flex;justify-content:center;gap:65px;
-  margin-top:65px;flex-wrap:wrap;
+
+/* HOME HERO */
+.hero{
+  min-height:610px;display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:30px;padding:75px 0;
 }
-.stat strong{font-size:25px;display:block}
-.stat span{font-size:11px;color:var(--muted)}
+.hero h1{
+  font-size:clamp(42px,5.5vw,69px);
+  letter-spacing:-4px;line-height:1.08;margin:25px 0;
+}
+.hero-copy p{
+  color:var(--muted);font-size:14px;
+  line-height:1.9;max-width:470px;
+}
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.stats{display:flex;gap:40px;margin-top:45px}
+.stats strong{font-size:23px;display:block}
+.stats small{font-size:10px;color:var(--muted)}
+
+/* ROBOT LAB */
+.lab{
+  position:relative;height:430px;
+  border:1px solid #9d7aff30;
+  border-radius:25px;overflow:hidden;
+  background:
+   radial-gradient(ellipse at center,#5737a94a,transparent 65%),
+   linear-gradient(145deg,#17152b,#0a1020);
+  display:flex;align-items:center;justify-content:center;
+}
+.lab-grid{
+  position:absolute;inset:0;
+  background-image:
+   linear-gradient(#9e83ff12 1px,transparent 1px),
+   linear-gradient(90deg,#9e83ff12 1px,transparent 1px);
+  background-size:35px 35px;
+  mask-image:linear-gradient(transparent,black);
+}
+.lab-label{
+  position:absolute;top:20px;left:20px;
+  font-size:10px;letter-spacing:2px;color:#ad9be6;
+}
+.robot{
+  width:160px;height:190px;position:relative;
+  z-index:2;animation:float 3s ease-in-out infinite;
+}
+.robot-head{
+  position:absolute;width:130px;height:110px;
+  left:15px;top:5px;border-radius:35px;
+  background:linear-gradient(145deg,#f3f2ff,#8588b5 75%,#535780);
+  box-shadow:inset -10px -10px 20px #30344e,
+             inset 8px 8px 15px white,
+             0 20px 50px #886aff50;
+}
+.robot-head:before{
+  content:"";position:absolute;left:22px;top:33px;
+  width:86px;height:46px;border-radius:15px;
+  background:linear-gradient(130deg,#11192e,#29375b);
+  box-shadow:inset 0 0 18px #5f9dff55;
+}
+.eye{
+  position:absolute;top:48px;width:12px;height:12px;
+  border-radius:50%;background:#70caff;
+  box-shadow:0 0 14px #5abfff;
+  z-index:2;
+}
+.eye.left{left:44px}.eye.right{right:44px}
+.robot-ear{
+  position:absolute;top:43px;width:15px;height:32px;
+  background:#a0a5d2;border-radius:7px;
+}
+.robot-ear.left{left:2px}.robot-ear.right{right:2px}
+.robot-body{
+  position:absolute;width:105px;height:75px;
+  bottom:0;left:27px;border-radius:28px 28px 15px 15px;
+  background:linear-gradient(135deg,#d9dcf6,#7178a9);
+  box-shadow:inset -8px -8px 15px #414568;
+}
+.robot-body:after{
+  content:"";position:absolute;width:35px;height:12px;
+  border-radius:10px;background:#6cc8ff;
+  box-shadow:0 0 20px #6cc8ff;
+  top:27px;left:35px;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-18px) rotate(2deg)}
+}
+.orbit{
+  position:absolute;width:280px;height:280px;
+  border:1px solid #a477ff55;border-radius:50%;
+  animation:spin 13s linear infinite;
+}
+.orbit:before{
+  content:"";position:absolute;top:35px;left:30px;
+  width:14px;height:14px;border-radius:50%;
+  background:#8d9bff;box-shadow:0 0 20px #8d9bff;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-card{
+  position:absolute;z-index:3;
+  background:#171b31dd;border:1px solid #8f78d955;
+  padding:12px 15px;border-radius:12px;
+  font-size:10px;backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px #0007;
+  animation:float 4s ease-in-out infinite;
+}
+.float-card b{display:block;font-size:12px;margin-top:5px}
+.card-one{top:85px;left:18px}
+.card-two{right:15px;top:145px;animation-delay:1s}
+.card-three{bottom:45px;left:25px;animation-delay:2s}
+.lab-bottom{
+  position:absolute;bottom:18px;right:18px;
+  color:#81e8bd;font-size:10px;
+}
+
+/* SECTION */
 .section{padding:75px 0}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px;gap:20px}
-.section-head h2{font-size:32px;letter-spacing:-1.5px}
-.section-head p{font-size:13px;color:var(--muted);margin-top:9px}
+.heading{margin-bottom:30px}
+.heading h2{font-size:34px;letter-spacing:-1.5px}
+.heading p{color:var(--muted);font-size:12px;margin-top:10px}
+.section-top{
+ display:flex;align-items:end;justify-content:space-between;
+ gap:20px;margin-bottom:28px;
+}
 .search{
-  background:var(--surface);border:1px solid var(--border);
-  padding:14px 17px;border-radius:10px;color:white;
-  width:240px;outline:none;
+ background:#111426;border:1px solid var(--border);
+ padding:13px 15px;border-radius:9px;color:white;
+ outline:none;width:230px;
 }
 .search:focus{border-color:var(--purple)}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
 .category{
-  border:1px solid var(--border);background:var(--surface);
-  padding:10px 17px;border-radius:8px;color:#aaaabd;
-  font-size:12px;
+ padding:10px 16px;background:#111426;
+ border:1px solid var(--border);color:#a9aec4;
+ border-radius:8px;font-size:11px;
 }
-.category.active,.category:hover{
-  color:white;border-color:var(--purple);background:#9b70ff18;
+.category.active{border-color:var(--purple);color:white;background:#a477ff20}
+
+/* 3D AGENT CARDS */
+.agent-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
 }
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .agent{
-  background:linear-gradient(145deg,#141625,#0d0f17);
-  border:1px solid var(--border);border-radius:15px;
-  padding:23px;transition:.3s;
+ border:1px solid var(--border);
+ background:linear-gradient(145deg,#15192c,#0c0f1b);
+ border-radius:16px;padding:23px;
+ transition:.3s;position:relative;overflow:hidden;
 }
-.agent:hover{transform:translateY(-5px);border-color:#956aff88}
+.agent:hover{
+ transform:translateY(-7px);
+ border-color:#a477ff99;
+ box-shadow:0 15px 40px #805bff18;
+}
+.agent:after{
+ content:"";position:absolute;width:150px;height:150px;
+ background:#8c66ff12;filter:blur(50px);
+ right:-80px;top:-70px;pointer-events:none;
+}
 .agent-top{display:flex;justify-content:space-between;align-items:center}
 .agent-icon{
-  width:49px;height:49px;display:grid;place-items:center;
-  border-radius:13px;font-size:23px;
-  background:#916aff20;
+ width:65px;height:65px;display:grid;place-items:center;
+ font-size:30px;border-radius:18px;
+ background:linear-gradient(145deg,#43316d,#151a37);
+ border:1px solid #a477ff66;
+ box-shadow:inset 3px 3px 9px #c5a2ff33,
+            inset -5px -5px 10px #080a19,
+            0 10px 20px #0007;
+ text-shadow:0 4px 8px #b48aff99;
+ transform:perspective(300px) rotateY(-8deg);
 }
-.tag{font-size:10px;color:#b9a0ff;background:#a77aff18;padding:7px 10px;border-radius:20px}
-.agent h3{font-size:17px;margin:22px 0 9px}
-.agent p{font-size:12px;color:var(--muted);line-height:1.8;min-height:43px}
+.tag{font-size:9px;color:#c4adff;background:#a477ff20;padding:7px 10px;border-radius:20px}
+.agent h3{font-size:16px;margin:23px 0 10px}
+.agent p{color:var(--muted);font-size:11px;line-height:1.8;min-height:40px}
 .agent-bottom{
-  border-top:1px solid var(--border);margin-top:20px;padding-top:18px;
-  display:flex;align-items:center;justify-content:space-between;
+ display:flex;justify-content:space-between;align-items:center;
+ border-top:1px solid var(--border);margin-top:20px;padding-top:18px;
 }
-.price{font-weight:800;font-size:19px}
+.price{font-weight:800;font-size:18px}
 .price small{font-size:10px;color:var(--muted);font-weight:400}
-.agent-bottom button{padding:10px 15px}
-.feature{
-  display:grid;grid-template-columns:1fr 1fr;gap:65px;
-  align-items:center;background:linear-gradient(120deg,#141326,#111725);
-  border:1px solid var(--border);border-radius:20px;padding:55px;
+.agent-bottom button{padding:10px 13px}
+
+/* SECOND PAGE - STUDIO */
+.studio-hero{text-align:center;padding:70px 0 40px}
+.studio-hero h1{font-size:clamp(36px,5vw,57px);letter-spacing:-3px;margin:20px 0}
+.studio-hero p{color:var(--muted);font-size:13px;line-height:1.8}
+.studio-layout{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:25px;align-items:stretch;padding-bottom:80px;
 }
-.feature h2{font-size:37px;letter-spacing:-2px;line-height:1.2;margin:18px 0}
-.feature p{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:24px}
-.feature-list{display:grid;gap:17px}
-.feature-item{display:flex;gap:14px;align-items:center;font-size:13px}
-.check{color:#a88aff;font-size:19px}
-.dashboard{
-  border:1px solid #36304f;border-radius:15px;
-  padding:22px;background:#0a0b14;
-  box-shadow:0 20px 70px #0008;
+.studio-panel{
+ background:linear-gradient(145deg,#15182c,#0e1120);
+ border:1px solid var(--border);border-radius:18px;padding:27px;
 }
-.dash-top{display:flex;justify-content:space-between;font-size:12px;color:#aaa}
-.live{color:#7ce5b0}
-.dash-number{font-size:42px;font-weight:800;margin:25px 0 5px}
-.dash-caption{font-size:11px;color:var(--muted)}
-.bars{display:flex;align-items:end;gap:9px;height:110px;margin-top:25px}
-.bar{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(#a477ff,#5e80ff30)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.plan{background:var(--surface);border:1px solid var(--border);padding:28px;border-radius:14px}
-.plan.popular{border-color:#a17aff;box-shadow:0 0 30px #956aff15}
-.plan h3{font-size:17px}
-.plan .amount{font-size:35px;font-weight:800;margin:22px 0}
-.plan .amount small{font-size:11px;color:var(--muted);font-weight:400}
-.plan p,.plan li{font-size:12px;color:var(--muted);line-height:2}
-.plan ul{list-style:none;margin:20px 0 25px}
-.plan li:before{content:"✓ ";color:#a77aff}
-.plan button{width:100%}
-.cta{
-  text-align:center;padding:80px 20px;
-  background:radial-gradient(ellipse at center,#5f3ab52c,transparent 70%);
+.studio-panel h2{font-size:20px;margin-bottom:8px}
+.studio-panel>p{font-size:11px;color:var(--muted);margin-bottom:25px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;color:#c5c8da;margin-bottom:9px}
+.field input,.field select{
+ width:100%;padding:13px;border-radius:9px;
+ background:#090c19;border:1px solid var(--border);
+ color:white;outline:none;font-size:12px;
 }
-.cta h2{font-size:clamp(30px,5vw,49px);letter-spacing:-2px;margin-bottom:15px}
-.cta p{font-size:13px;color:var(--muted);margin-bottom:27px}
+.field input:focus,.field select:focus{border-color:var(--purple)}
+.create-btn{width:100%;margin-top:5px}
+.robot-workshop{
+ background:
+ radial-gradient(ellipse at center,#6943b43a,transparent 65%),
+ #101326;
+ border:1px solid #a477ff40;
+ border-radius:18px;position:relative;overflow:hidden;
+ min-height:400px;display:flex;align-items:center;justify-content:center;
+}
+.robot-workshop .robot{transform:scale(.9)}
+.workshop-status{
+ position:absolute;bottom:25px;text-align:center;width:100%;
+ font-size:11px;color:#b8a4ed;
+}
+.progress{
+ width:70%;height:5px;background:#28243c;
+ border-radius:10px;margin:12px auto;overflow:hidden;
+}
+.progress-bar{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#a477ff,#63baff);
+ transition:width .3s;
+}
+.created-box{
+ margin-top:20px;padding:15px;border:1px solid #64dbb655;
+ border-radius:12px;background:#65e3b011;display:none;
+}
+.created-box.show{display:block}
+.created-box h3{font-size:13px;color:#7ce9bd;margin-bottom:8px}
+.created-box p{font-size:11px;color:var(--muted);line-height:1.8}
+
+/* FOOTER */
 footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:11px}
 .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .modal{
-  position:fixed;inset:0;background:#000b;z-index:10;
-  display:none;place-items:center;padding:20px;
+ position:fixed;inset:0;background:#000c;z-index:20;
+ display:none;place-items:center;padding:20px;
 }
 .modal.show{display:grid}
 .modal-box{
-  width:min(420px,100%);background:#141522;
-  border:1px solid var(--border);border-radius:17px;padding:30px;
+ background:#15182b;border:1px solid var(--border);
+ border-radius:16px;padding:30px;width:min(400px,100%);
 }
-.modal-box h2{margin-bottom:12px}
-.modal-box p{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:22px}
-.close{float:right;background:none;border:0;color:white;font-size:22px}
+.modal-box h2{margin:20px 0 10px}
+.modal-box p{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:20px}
 @media(max-width:800px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .feature{grid-template-columns:1fr;padding:30px;gap:35px}
-  .plans{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr;padding-top:55px}
+ .lab{height:400px}
+ .agent-grid{grid-template-columns:repeat(2,1fr)}
+ .studio-layout{grid-template-columns:1fr}
 }
 @media(max-width:550px){
-  .nav-links{display:none}
-  .hero{padding:85px 0 60px}
-  h1{letter-spacing:-2px}
-  .stats{gap:30px}
-  .section-head{align-items:start;flex-direction:column}
-  .search{width:100%}
-  .grid{grid-template-columns:1fr}
-  .hero-actions{flex-wrap:wrap}
-  .feature h2{font-size:30px}
+ .navlinks{gap:12px}
+ .navlinks button{font-size:11px}
+ nav>.btn{padding:10px}
+ .hero h1{letter-spacing:-2px}
+ .stats{gap:20px}
+ .agent-grid{grid-template-columns:1fr}
+ .section-top{align-items:start;flex-direction:column}
+ .search{width:100%}
+ .lab{height:370px}
+ .float-card{transform:scale(.85)}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header class="container">
 <nav>
-  <a href="#" class="logo">AGENT<span>X.</span></a>
-  <div class="nav-links">
-    <a href="#agents">Explore Agents</a>
-    <a href="#features">How it works</a>
-    <a href="#pricing">Pricing</a>
-  </div>
-  <a href="#agents"><button class="btn">Get Started ↗</button></a>
+ <a class="logo" href="#" onclick="showPage('home')">AGENT<span>X.</span></a>
+ <div class="navlinks">
+  <button id="homeNav" class="active" onclick="showPage('home')">Marketplace</button>
+  <button id="studioNav" onclick="showPage('studio')">Agent Studio ✦</button>
+ </div>
+ <button class="btn" onclick="showPage('studio')">Create Agent +</button>
 </nav>
 </header>
 
-<main>
-<section class="hero container">
-  <div class="eyebrow"><span class="dot"></span> THE NEXT GENERATION OF WORK</div>
-  <h1>Your Next Employee<br>Is an <span class="gradient">AI Agent.</span></h1>
-  <p>Discover intelligent AI agents that work for you. Automate tasks, grow your business, and build your future workforce — without limits.</p>
-  <div class="hero-actions">
-    <a href="#agents"><button class="btn">Explore AI Agents →</button></a>
-    <a href="#features"><button class="btn btn-outline">Discover the future</button></a>
+<!-- HOME PAGE -->
+<main id="home" class="page active">
+
+<section class="container hero">
+ <div class="hero-copy">
+  <div class="eyebrow"><span class="dot"></span> THE FUTURE OF DIGITAL WORKFORCE</div>
+  <h1>Meet Your Next<br><span class="gradient">AI Employee.</span></h1>
+  <p>Discover intelligent AI agents built to work for you. Automate tasks, create new possibilities and build your own AI-powered workforce.</p>
+  <div class="actions">
+   <button class="btn" onclick="document.getElementById('marketplace').scrollIntoView()">Explore Agents →</button>
+   <button class="btn outline" onclick="showPage('studio')">Build an Agent ✦</button>
   </div>
   <div class="stats">
-    <div class="stat"><strong>120+</strong><span>AI AGENTS</span></div>
-    <div class="stat"><strong>10K+</strong><span>HAPPY USERS</span></div>
-    <div class="stat"><strong>24/7</strong><span>ALWAYS WORKING</span></div>
+   <div><strong>120+</strong><small> AI AGENTS</small></div>
+   <div><strong>10K+</strong><small> USERS</small></div>
+   <div><strong>24/7</strong><small> AUTOMATION</small></div>
   </div>
+ </div>
+
+ <!-- Animated robot lab -->
+ <div class="lab">
+  <div class="lab-grid"></div>
+  <div class="lab-label">AGENTX // CREATION LAB</div>
+  <div class="orbit"></div>
+
+  <div class="float-card card-one">⚡ AI CORE <b>ONLINE</b></div>
+  <div class="float-card card-two">🧠 Neural Engine <b>Processing...</b></div>
+  <div class="float-card card-three">✦ Agent Creation <b>Ready to build</b></div>
+
+  <div class="robot">
+   <div class="robot-ear left"></div>
+   <div class="robot-ear right"></div>
+   <div class="robot-head">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+   </div>
+   <div class="robot-body"></div>
+  </div>
+  <div class="lab-bottom">● ROBOT SYSTEM ACTIVE</div>
+ </div>
 </section>
 
-<section class="section container" id="agents">
-  <div class="section-head">
-    <div><h2>Meet your new workforce.</h2>
-    <p>Powerful AI agents. Ready to get things done.</p></div>
-    <input class="search" id="search" placeholder="⌕ Search AI agents...">
+<section class="section container" id="marketplace">
+ <div class="section-top">
+  <div class="heading">
+   <h2>Explore AI Agents.</h2>
+   <p>Your next digital employee is waiting.</p>
   </div>
-
-  <div class="categories">
-    <button class="category active" data-filter="All">All Agents</button>
-    <button class="category" data-filter="Business">Business</button>
-    <button class="category" data-filter="Marketing">Marketing</button>
-    <button class="category" data-filter="Development">Development</button>
-    <button class="category" data-filter="Research">Research</button>
-  </div>
-
-  <div class="grid" id="agentGrid"></div>
+  <input id="search" class="search" placeholder="⌕ Search agents...">
+ </div>
+ <div class="categories">
+  <button class="category active" data-filter="All">All Agents</button>
+  <button class="category" data-filter="Business">Business</button>
+  <button class="category" data-filter="Marketing">Marketing</button>
+  <button class="category" data-filter="Development">Development</button>
+  <button class="category" data-filter="Research">Research</button>
+ </div>
+ <div class="agent-grid" id="agentGrid"></div>
 </section>
 
-<section class="section container" id="features">
-  <div class="feature">
-    <div>
-      <div class="eyebrow">✦ INTELLIGENCE MEETS AUTOMATION</div>
-      <h2>Less busywork.<br><span class="gradient">More possibilities.</span></h2>
-      <p>Stop spending hours on repetitive tasks. Put AI agents to work and focus on what actually moves your business forward.</p>
-      <div class="feature-list">
-        <div class="feature-item"><span class="check">✓</span> Deploy agents in minutes</div>
-        <div class="feature-item"><span class="check">✓</span> Automate your daily workflow</div>
-        <div class="feature-item"><span class="check">✓</span> Monitor agent performance</div>
-        <div class="feature-item"><span class="check">✓</span> Scale your digital workforce</div>
-      </div>
-    </div>
-    <div class="dashboard">
-      <div class="dash-top"><span>WORKFORCE ANALYTICS</span><span class="live">● LIVE</span></div>
-      <div class="dash-number">1,284</div>
-      <div class="dash-caption">Tasks completed this week</div>
-      <div class="bars">
-        <div class="bar" style="height:40%"></div>
-        <div class="bar" style="height:65%"></div>
-        <div class="bar" style="height:45%"></div>
-        <div class="bar" style="height:80%"></div>
-        <div class="bar" style="height:60%"></div>
-        <div class="bar" style="height:95%"></div>
-        <div class="bar" style="height:75%"></div>
-        <div class="bar" style="height:100%"></div>
-      </div>
-      <div class="dash-top" style="margin-top:20px"><span>Agent efficiency</span><span>+32.8%</span></div>
-    </div>
-  </div>
+<section class="section container">
+ <div class="studio-hero" style="padding:25px 0">
+  <div class="eyebrow">✦ YOUR IDEAS. YOUR AGENTS.</div>
+  <h1>Don't just use AI.<br><span class="gradient">Create your own.</span></h1>
+  <p>Build your own AI workforce with our futuristic Agent Studio.</p>
+  <br>
+  <button class="btn" onclick="showPage('studio')">Enter Agent Studio →</button>
+ </div>
 </section>
+</main>
 
-<section class="section container" id="pricing">
-  <div class="section-head">
-    <div><h2>Simple. Transparent. Powerful.</h2>
-    <p>Choose the right plan for your AI workforce.</p></div>
-  </div>
-  <div class="plans">
-    <div class="plan">
-      <h3>Starter</h3><p>For individuals exploring AI.</p>
-      <div class="amount">$0 <small>/ month</small></div>
-      <ul><li>Access to basic agents</li><li>50 tasks per month</li><li>Community support</li></ul>
-      <button class="btn btn-outline" onclick="choosePlan('Starter')">Get Started</button>
-    </div>
-    <div class="plan popular">
-      <div class="tag">MOST POPULAR</div>
-      <h3 style="margin-top:18px">Pro</h3><p>For ambitious professionals.</p>
-      <div class="amount">$29 <small>/ month</small></div>
-      <ul><li>All premium agents</li><li>Unlimited* workflows</li><li>Priority support</li></ul>
-      <button class="btn" onclick="choosePlan('Pro')">Choose Pro →</button>
-    </div>
-    <div class="plan">
-      <h3>Enterprise</h3><p>For teams and growing companies.</p>
-      <div class="amount">$99 <small>/ month</small></div>
-      <ul><li>Custom AI agents</li><li>Team collaboration</li><li>Advanced analytics</li></ul>
-      <button class="btn btn-outline" onclick="choosePlan('Enterprise')">Contact Sales</button>
-    </div>
-  </div>
-  <p style="font-size:10px;color:var(--muted);margin-top:12px">*Subject to fair-use limits. Prices are illustrative concept pricing.</p>
-</section>
+<!-- AGENT STUDIO PAGE -->
+<main id="studio" class="page">
+<section class="container">
+ <div class="studio-hero">
+  <div class="eyebrow"><span class="dot"></span> AGENTX CREATION LAB</div>
+  <h1>Build your own <span class="gradient">AI Agent.</span></h1>
+  <p>Tell our robot what you need. Watch your new digital employee come to life.</p>
+ </div>
 
-<section class="cta">
-  <h2>The future doesn't wait.<br><span class="gradient">Neither should you.</span></h2>
-  <p>Build your AI-powered workforce and unlock a new way to work.</p>
-  <a href="#agents"><button class="btn">Start exploring →</button></a>
+ <div class="studio-layout">
+  <div class="studio-panel">
+   <h2>Configure your agent ✦</h2>
+   <p>Give your AI agent an identity and purpose.</p>
+
+   <form id="agentForm">
+    <div class="field">
+     <label>Agent name</label>
+     <input id="agentName" placeholder="e.g. My Research Assistant" required>
+    </div>
+    <div class="field">
+     <label>Agent category</label>
+     <select id="agentCategory">
+      <option>Business</option>
+      <option>Marketing</option>
+      <option>Development</option>
+      <option>Research</option>
+      <option>Personal Assistant</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>What should your agent do?</label>
+     <input id="agentTask" placeholder="Describe its main responsibility..." required>
+    </div>
+    <div class="field">
+     <label>Choose an identity</label>
+     <select id="agentIcon">
+      <option value="🤖">Robot</option>
+      <option value="🧠">Brain</option>
+      <option value="🚀">Rocket</option>
+      <option value="💼">Business</option>
+      <option value="💻">Developer</option>
+      <option value="🔬">Researcher</option>
+      <option value="🎨">Creative</option>
+      <option value="📊">Analyst</option>
+     </select>
+    </div>
+    <button class="btn create-btn" type="submit">⚡ Create My AI Agent</button>
+   </form>
+
+   <div class="created-box" id="createdBox">
+    <h3>✓ Agent created successfully!</h3>
+    <p id="createdMessage"></p>
+    <button class="btn" style="margin-top:12px" onclick="showPage('home')">View Marketplace →</button>
+   </div>
+  </div>
+
+  <div class="robot-workshop">
+   <div class="lab-grid"></div>
+   <div class="robot">
+    <div class="robot-ear left"></div>
+    <div class="robot-ear right"></div>
+    <div class="robot-head">
+     <div class="eye left"></div>
+     <div class="eye right"></div>
+    </div>
+    <div class="robot-body"></div>
+   </div>
+   <div class="workshop-status">
+    <div id="robotStatus">ROBOT IS WAITING FOR YOUR INSTRUCTIONS</div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <span id="progressText">SYSTEM READY · 0%</span>
+   </div>
+  </div>
+ </div>
 </section>
 </main>
 
 <footer>
-<div class="container footer-inner">
-  <a href="#" class="logo">AGENT<span>X.</span></a>
+ <div class="container footer-inner">
+  <a class="logo" href="#">AGENT<span>X.</span></a>
   <span>© 2026 AgentX. The future is automated.</span>
   <span>Built for the next generation.</span>
-</div>
+ </div>
 </footer>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal()">×</button>
-    <div class="eyebrow">✦ AGENTX MARKETPLACE</div>
-    <h2 id="modalTitle" style="margin-top:20px">Agent details</h2>
-    <p id="modalText"></p>
-    <button class="btn" onclick="closeModal()">Got it</button>
-  </div>
+ <div class="modal-box">
+  <button onclick="closeModal()" style="float:right;background:none;border:0;color:white;font-size:22px">×</button>
+  <div class="eyebrow">✦ AGENTX MARKETPLACE</div>
+  <h2 id="modalTitle">Agent details</h2>
+  <p id="modalText"></p>
+  <button class="btn" onclick="closeModal()">Close</button>
+ </div>
 </div>
 
 <script>
-const agents=[
+const agents = [
  {name:"Marketing Strategist",icon:"🚀",category:"Marketing",price:19,tag:"Popular",desc:"Creates marketing strategies, campaign ideas and growth plans."},
  {name:"AI Sales Assistant",icon:"💼",category:"Business",price:29,tag:"Trending",desc:"Helps qualify leads, write sales pitches and manage follow-ups."},
  {name:"Code Architect",icon:"⌘",category:"Development",price:39,tag:"Developer",desc:"Assists with architecture, code reviews and technical planning."},
@@ -344,25 +528,33 @@ const grid=document.getElementById("agentGrid");
 function renderAgents(){
  const query=document.getElementById("search").value.toLowerCase();
  const filtered=agents.filter(a=>
- (activeFilter==="All"||a.category===activeFilter)&&
- (a.name.toLowerCase().includes(query)||a.desc.toLowerCase().includes(query))
+  (activeFilter==="All"||a.category===activeFilter)&&
+  (a.name.toLowerCase().includes(query)||a.desc.toLowerCase().includes(query))
  );
+
  grid.innerHTML=filtered.length?filtered.map((a,i)=>`
  <article class="agent">
-   <div class="agent-top">
-     <div class="agent-icon">${a.icon}</div>
-     <span class="tag">${a.tag}</span>
-   </div>
-   <h3>${a.name}</h3>
-   <p>${a.desc}</p>
-   <div class="agent-bottom">
-     <div class="price">$${a.price}<small> / month</small></div>
-     <button class="btn" onclick="viewAgent('${a.name}')">Explore →</button>
-   </div>
- </article>`).join(""):`<p style="color:#aaa">No agents found. Try another search.</p>`;
+  <div class="agent-top">
+   <div class="agent-icon">${a.icon}</div>
+   <span class="tag">${a.tag}</span>
+  </div>
+  <h3>${escapeHTML(a.name)}</h3>
+  <p>${escapeHTML(a.desc)}</p>
+  <div class="agent-bottom">
+   <div class="price">${a.price===0?"Free":"$"+a.price}<small>${a.price===0?"":" / month"}</small></div>
+   <button class="btn" onclick="viewAgent(${i})">Explore →</button>
+  </div>
+ </article>`).join(""):"<p>No agents found.</p>";
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
 }
 
 document.getElementById("search").addEventListener("input",renderAgents);
+
 document.querySelectorAll(".category").forEach(btn=>{
  btn.addEventListener("click",()=>{
   document.querySelector(".category.active").classList.remove("active");
@@ -372,18 +564,86 @@ document.querySelectorAll(".category").forEach(btn=>{
  });
 });
 
-function viewAgent(name){
- const a=agents.find(x=>x.name===name);
+function viewAgent(index){
+ const a=agents[index];
  document.getElementById("modalTitle").textContent=a.name;
- document.getElementById("modalText").textContent=a.desc+" Subscription concept: $"+a.price+" per month. Actual deployment and checkout will require a backend integration.";
+ document.getElementById("modalText").textContent=
+ a.desc+" Concept pricing: $"+a.price+" per month. Real agent execution requires backend integration.";
  document.getElementById("modal").classList.add("show");
 }
-function choosePlan(name){
- document.getElementById("modalTitle").textContent=name+" Plan";
- document.getElementById("modalText").textContent="You selected the "+name+" plan. This is a frontend concept; payment and account registration are not connected yet.";
- document.getElementById("modal").classList.add("show");
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
 }
-function closeModal(){document.getElementById("modal").classList.remove("show")}
+
+function showPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.getElementById("homeNav").classList.toggle("active",page==="home");
+ document.getElementById("studioNav").classList.toggle("active",page==="studio");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// Agent creation simulation
+document.getElementById("agentForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("agentName").value.trim();
+ const category=document.getElementById("agentCategory").value;
+ const task=document.getElementById("agentTask").value.trim();
+ const icon=document.getElementById("agentIcon").value;
+
+ if(!name||!task)return;
+
+ const btn=this.querySelector("button[type=submit]");
+ const bar=document.getElementById("progressBar");
+ const status=document.getElementById("robotStatus");
+ const progressText=document.getElementById("progressText");
+ const box=document.getElementById("createdBox");
+
+ btn.disabled=true;
+ btn.textContent="Creating...";
+ box.classList.remove("show");
+
+ let progress=0;
+
+ const steps=[
+  "INITIALIZING NEURAL ENGINE...",
+  "ANALYZING YOUR INSTRUCTIONS...",
+  "BUILDING AGENT PERSONALITY...",
+  "CONFIGURING AI CAPABILITIES...",
+  "FINALIZING YOUR AGENT..."
+ ];
+
+ const interval=setInterval(()=>{
+  progress=Math.min(progress+10,100);
+  bar.style.width=progress+"%";
+  progressText.textContent="CREATING · "+progress+"%";
+  status.textContent=steps[Math.min(Math.floor(progress/20),4)];
+
+  if(progress>=100){
+   clearInterval(interval);
+
+   const newAgent={
+    name,icon,category,price:0,tag:"New Agent",desc:task
+   };
+
+   agents.unshift(newAgent);
+
+   document.getElementById("createdMessage").textContent=
+    name+" is now part of your local AgentX marketplace. Category: "+category+". Purpose: "+task;
+
+   box.classList.add("show");
+   status.textContent="✓ YOUR AGENT IS READY!";
+   progressText.textContent="CREATION COMPLETE · 100%";
+   btn.disabled=false;
+   btn.textContent="⚡ Create Another Agent";
+
+   renderAgents();
+  }
+ },250);
+});
+
 renderAgents();
 </script>
 </body>
